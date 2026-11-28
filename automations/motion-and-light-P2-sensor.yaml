@@ -1,0 +1,43 @@
+trigger: state
+entity_id: binary_sensor.hallway_aqara_motion_and_light_sensor_p2_occupancy
+from: 'off'
+to: 'on'
+
+id: '1795724611419'
+alias: Light Motion activation
+description: ''
+use_blueprint:
+  path: homeassistant/motion_light.yaml
+  input:
+    motion_entity: binary_sensor.hallway_aqara_motion_and_light_sensor_p2_occupancy
+    light_target:
+      entity_id: light.led_bulb_t2_e27_rgb_cct
+    no_motion_wait: 20
+
+mode: restart
+max_exceeded: silent
+triggers:
+  trigger: state
+  entity_id: binary_sensor.hallway_aqara_motion_and_light_sensor_p2_occupancy
+  from: 'off'
+  to: 'on'
+actions:
+  - alias: Turn on the light
+    action: light.turn_on
+    target:
+      entity_id: light.led_bulb_t2_e27_rgb_cct
+  - alias: Wait until there is no motion from device
+    wait_for_trigger:
+      trigger: state
+      entity_id: binary_sensor.hallway_aqara_motion_and_light_sensor_p2_occupancy
+      from: 'on'
+      to: 'off'
+  - alias: Wait the number of seconds that has been set
+    delay: 20
+  - alias: Turn off the light
+    action: light.turn_off
+    target:
+      entity_id: light.led_bulb_t2_e27_rgb_cct
+id: '1795724611419'
+alias: Light Motion activation
+description: ''
