@@ -1,0 +1,28 @@
+id: '1795979807104'
+alias: Washing machine
+description: ''
+triggers:
+  - trigger: vibration.detected
+    target:
+      entity_id: binary_sensor.bathroom_aqara_vibration_sensor_vibration
+    options:
+      behavior: each
+      for: '00:00:00'
+conditions:
+  - condition: vibration.is_not_detected
+    target:
+      entity_id: binary_sensor.bathroom_aqara_vibration_sensor_vibration
+    options:
+      behavior: any
+      for:
+        hours: 0
+        minutes: 5
+        seconds: 0
+actions:
+  - action: notify.send_message
+    metadata: {}
+    target:
+      device_id: f60b63e978f24a020089829a91402960
+    data:
+      message: Washing Machine finished
+mode: single
